@@ -1,0 +1,51 @@
+# ai-coding-ok: v2.2.0
+# github-trending-daily — 项目元信息
+# 此文件为机器可读的项目元信息，供 CI/CD、Agent 和工具使用
+
+project:
+  name: "github-trending-daily"
+  description: "每天自动抓取 GitHub Trending 榜单，筛选 AI 编程相关项目，生成每日 txt 报告"
+  version: "0.1.0"
+  stage: "development"  # development / staging / production
+  created: "2026-05-07"
+  user_scale: "个人使用（单用户）"
+  design_principle: "极简实用，零数据库，能用标准库不引入第三方"
+
+tech_stack:
+  language: "Python"
+  language_version: "3.12"
+  backend_framework: "无（纯脚本）"
+  frontend: "无"
+  orm: "无"
+  database: "无（本地 txt 文件）"
+  database_driver: "无"
+  test_framework: "pytest"
+  config: "src/config.py + .env"
+  package_manager: "uv"
+
+code_quality:
+  formatter: "ruff"
+  linter: "ruff"
+  type_checker: "mypy"
+  test_framework: "pytest"
+  min_coverage: 80
+
+commands:
+  install: "uv sync"
+  dev: "uv run python main.py"
+  test: "uv run pytest"
+  test_coverage: "uv run pytest --cov=src --cov-report=term-missing"
+  lint: "uv run ruff check src tests"
+  format: "uv run ruff format src tests"
+
+structure:
+  source_dir: "src"
+  test_dir: "tests"
+  docs_dir: "docs"
+  scripts_dir: "scripts"
+  output_dir: "output"
+
+conventions:
+  commit_format: "conventional-commits"
+  branch_strategy: "github-flow"
+  code_review: "recommended"
